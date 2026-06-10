@@ -23,6 +23,11 @@ git config --get user.email >/dev/null 2>&1 || git config user.email "evan@evans
 
 # --- find or install the GitHub tool (gh) --------------------------
 GH="$(command -v gh || true)"
+# reuse a copy downloaded by a previous run, if present
+if [ -z "$GH" ]; then
+  GH="$(find "$ROOT/.tools" -type f -name gh -path '*/bin/*' 2>/dev/null | head -1)"
+  [ -n "$GH" ] && chmod +x "$GH"
+fi
 if [ -z "$GH" ]; then
   echo "Setting up the GitHub tool (one time)…"
   case "$(uname -m)" in
