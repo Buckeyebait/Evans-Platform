@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+._*
+
+# local tooling downloaded by the deploy script
+.tools/
+
+# editor noise
+.vscode/
+*.log
